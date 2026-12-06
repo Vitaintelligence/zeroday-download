@@ -1,13 +1,33 @@
-# ZeroDay Client Downloads
+# ZeroDay downloads
 
-## Install (Windows) — one line, copy-paste into PowerShell:
+Download the [public v4.3 ZIP](https://github.com/Vitaintelligence/zeroday-download/releases/download/v4.3/ZeroDay-Client.zip). No GitHub account or access to the private development repository is needed. The ZIP is the older client; it does not include the new cash/UPI checkout.
+
+**Use v4.3 only for a fresh test installation, not a customer rollout.** The Windows client can clear saved sign-in files when the backend denies access. Do not test with an existing installation or license. The source downloader below does not run the client or modify existing folders.
+
+## Windows: download and verify (PowerShell)
+
 ```powershell
-powershell -ExecutionPolicy Bypass -Command "irm https://github.com/Vitaintelligence/zeroday-download/releases/latest/download/install.ps1 | iex"
+git clone https://github.com/Vitaintelligence/zeroday-download.git
+cd zeroday-download
+.\install.ps1
 ```
-This cannot be blocked by Windows script policy — nothing is saved as a `.ps1` file.
 
-## Manual install
-1. Download [ZeroDay-Client.zip](https://github.com/Vitaintelligence/zeroday-download/releases/latest/download/ZeroDay-Client.zip) and extract.
-2. Double-click `START.bat`.
+If your environment blocks local PowerShell scripts, use the ZIP link instead of changing execution policy. To check the manually downloaded archive, run `Get-FileHash .\ZeroDay-Client.zip -Algorithm SHA256` and compare to `79ade1febd110c81e58cbc51e2db2501195eb43894879bab4ff948230984a154`.
 
-Python 3.10+ and AutoHotkey are installed automatically if missing (or get Python from https://www.python.org/downloads/ and re-run).
+## macOS: fresh test
+
+Quit any running ZeroDay session first. With Python 3.10+ installed:
+
+```bash
+zd_dir=$(mktemp -d) && cd "$zd_dir" &&
+  curl -fL https://github.com/Vitaintelligence/zeroday-download/releases/download/v4.3/ZeroDay-Client.zip -o ZeroDay-Client.zip &&
+  printf '%s\n' '79ade1febd110c81e58cbc51e2db2501195eb43894879bab4ff948230984a154  ZeroDay-Client.zip' | shasum -a 256 -c -
+```
+
+Proceed only if the hash check says `OK`:
+
+```bash
+unzip -q ZeroDay-Client.zip && bash client_package/START.sh
+```
+
+Installing the client does not activate paid access.
