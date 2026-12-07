@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Download the ZeroDay desktop preview for Windows and macOS. Includes a verified ZIP and setup instructions.">
+<meta name="description" content="Download the ZeroDay desktop preview for Windows and macOS. Get the official GitHub release ZIP and setup instructions.">
 <title>Download ZeroDay for Windows and Mac</title>
 <link rel="icon" href="mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="styles.css">
@@ -30,14 +30,15 @@
     <div class="os-grid">
       <article>
         <h3><svg width="21" height="21" aria-hidden="true"><use href="#win"/></svg> Windows</h3>
-        <ol><li>Install Python 3.10 or newer and AutoHotkey <strong>v1.1</strong>.</li><li>In the extracted folder, open <code>client_package/START.bat</code>.</li></ol>
+        <ol><li>Install <a href="https://www.python.org/downloads/windows/">Python</a> (3.10 or newer) and <a href="https://github.com/AutoHotkey/AutoHotkey/releases/tag/v1.1.37.02">AutoHotkey <strong>v1.1</strong></a>.</li><li>In the extracted folder, open <code>client_package/START.bat</code>.</li></ol>
       </article>
       <article>
         <h3><svg width="21" height="21" aria-hidden="true"><use href="#mac"/></svg> macOS</h3>
-        <ol><li>Install Python 3.10 or newer with Tk.</li><li>In Terminal, from the extracted folder, run <code>bash client_package/START.sh</code>.</li></ol>
+        <ol><li>Install <a href="https://www.python.org/downloads/macos/">Python</a> (3.10 or newer) with Tk.</li><li>In Terminal, from the extracted folder, run <code>bash client_package/START.sh</code>.</li></ol>
       </article>
     </div>
     <p class="note">Sign in or register in the app. Use <strong>See payment options</strong> to request cash or UPI approval. Select <strong>Start ZeroDay</strong> when your access is active.</p>
+    <details><summary>Windows: the launcher window closed</summary><p>Open the extracted <code>client_package</code> folder in File Explorer. Type <code>cmd</code> in the address bar, press Enter, then run <code>START.bat</code> so the error stays visible. You can also check <code>%LOCALAPPDATA%\ZeroDay\Diagnostics\last-start.txt</code>.</p></details>
     <details><summary>Verify the ZIP (SHA-256)</summary><p><code class="hash">6c664ea38f06a82d127fa53737309da774bd273690bf1854429e9fb553020097</code></p></details>
   </section>
 </main>
