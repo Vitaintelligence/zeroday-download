@@ -4,7 +4,9 @@
 
 [Public download site](https://zeroday-download.awakecashew128.chatgpt.site)
 
-**[Download ZeroDay Desktop v4.4.0-rc.4](https://github.com/Vitaintelligence/zeroday-download/releases/download/v4.4.0-rc.4/ZeroDay-Client.zip)** · [Release notes](https://github.com/Vitaintelligence/zeroday-download/releases/tag/v4.4.0-rc.4)
+This preview connects directly, without OmniRoute. Windows startup failures stay visible in the launcher window. No desktop diagnostics are uploaded.
+
+**[Download ZeroDay Desktop v4.4.0-rc.5](https://github.com/Vitaintelligence/zeroday-download/releases/download/v4.4.0-rc.5/ZeroDay-Client.zip)** · [Release notes](https://github.com/Vitaintelligence/zeroday-download/releases/tag/v4.4.0-rc.5)
 
 This is the current public desktop preview. The same ZIP contains both launchers.
 
@@ -29,8 +31,8 @@ If PowerShell blocks the downloader script, use the ZIP link instead of bypassin
 
 ```bash
 zd_dir=$(mktemp -d) && cd "$zd_dir" &&
-  curl -fL 'https://github.com/Vitaintelligence/zeroday-download/releases/download/v4.4.0-rc.4/ZeroDay-Client.zip' -o ZeroDay-Client.zip &&
-  printf '%s\n' '44ab5a5b9eac10361d129214065164fe195c963e6d87dba653f91932579fbc3f  ZeroDay-Client.zip' | shasum -a 256 -c - &&
+  curl -fL 'https://github.com/Vitaintelligence/zeroday-download/releases/download/v4.4.0-rc.5/ZeroDay-Client.zip' -o ZeroDay-Client.zip &&
+  printf '%s\n' '6c664ea38f06a82d127fa53737309da774bd273690bf1854429e9fb553020097  ZeroDay-Client.zip' | shasum -a 256 -c - &&
   unzip -q ZeroDay-Client.zip && bash client_package/START.sh
 ```
 
