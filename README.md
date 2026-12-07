@@ -2,7 +2,9 @@
 
 ## Download for Windows or Mac
 
-**[Download ZeroDay Desktop v4.4.0-rc.3](https://github.com/Vitaintelligence/zeroday-download/releases/download/v4.4.0-rc.3/ZeroDay-Client.zip)** · [Release notes](https://github.com/Vitaintelligence/zeroday-download/releases/tag/v4.4.0-rc.3)
+[Public download site](https://zeroday-download.awakecashew128.chatgpt.site)
+
+**[Download ZeroDay Desktop v4.4.0-rc.4](https://github.com/Vitaintelligence/zeroday-download/releases/download/v4.4.0-rc.4/ZeroDay-Client.zip)** · [Release notes](https://github.com/Vitaintelligence/zeroday-download/releases/tag/v4.4.0-rc.4)
 
 This is the current public desktop preview. The same ZIP contains both launchers.
 
@@ -10,7 +12,7 @@ No GitHub account is needed. Extract into a new folder and quit the previous Zer
 
 - **Windows:** Install Python 3.10+ and AutoHotkey **v1.1**, then run `client_package/START.bat`.
 - **macOS:** Install Python 3.10+ with Tk, then run `bash client_package/START.sh`.
-- The dashboard opens at http://127.0.0.1:8765. Sign in or register. The workspace displays your account name. Choose **Start ZeroDay** when access is active.
+- The dashboard opens at http://127.0.0.1:8765. Sign in or register. The workspace displays your account name. Choose **See payment options** to request cash or UPI approval; UPI requires a transfer reference and screenshot. Choose **Start ZeroDay** when access is active.
 
 ### Windows command-line download and verification
 
@@ -27,8 +29,8 @@ If PowerShell blocks the downloader script, use the ZIP link instead of bypassin
 
 ```bash
 zd_dir=$(mktemp -d) && cd "$zd_dir" &&
-  curl -fL 'https://raw.githubusercontent.com/Vitaintelligence/zeroday-download/eeaf18d73554e25dd05e970a237b14880d862ae3/ZeroDay-Client.zip' -o ZeroDay-Client.zip &&
-  printf '%s\n' '86187a2fd62bf55201bb5149dc0358dd1c1c93c7979f2bf685d8437a04f3a383  ZeroDay-Client.zip' | shasum -a 256 -c - &&
+  curl -fL 'https://github.com/Vitaintelligence/zeroday-download/releases/download/v4.4.0-rc.4/ZeroDay-Client.zip' -o ZeroDay-Client.zip &&
+  printf '%s\n' '44ab5a5b9eac10361d129214065164fe195c963e6d87dba653f91932579fbc3f  ZeroDay-Client.zip' | shasum -a 256 -c - &&
   unzip -q ZeroDay-Client.zip && bash client_package/START.sh
 ```
 
