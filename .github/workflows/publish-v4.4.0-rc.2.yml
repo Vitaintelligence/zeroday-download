@@ -1,0 +1,30 @@
+name: Publish ZeroDay v4.4.0-rc.2
+on:
+  push:
+    branches:
+      - release/v4.4.0-rc.2
+    paths:
+      - .github/workflows/publish-v4.4.0-rc.2.yml
+permissions:
+  contents: write
+jobs:
+  publish-verified-archive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: Vitaintelligence/zeroday-download
+    steps:
+      - name: Verify archive and publish the pre-release
+        shell: bash
+        run: |
+          set -euo pipefail
+          readonly tag='v4.4.0-rc.2'
+          readonly source="$GITHUB_SHA"
+          readonly base="https://raw.githubusercontent.com/$GH_REPO/$source"
+          curl -fsSL --retry 2 "$base/ZeroDay-Client.zip" -o ZeroDay-Client.zip
+          curl -fsSL --retry 2 "$base/RELEASE-44.md" -o RELEASE-44.md
+          printf '%s  %s\n' '485fa7c2f1ce490653b662c6b218a06afcf48743ee49cad2de61f7a47094d44a' 'ZeroDay-Client.zip' | sha256sum -c -
+          unzip -tq ZeroDay-Client.zip
+          if gh release view "$tag" >/dev/null 2>&1; then exit 0; fi
+          gh release create "$tag" ZeroDay-Client.zip --prerelease --latest=false --target "$source" --title "ZeroDay Desktop $tag" --notes-file RELEASE-44.md
