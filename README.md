@@ -2,8 +2,6 @@
 
 ## Download for Windows or Mac
 
-[Public download site](https://zeroday-download.awakecashew128.chatgpt.site)
-
 This preview connects directly, without OmniRoute. Windows startup failures stay visible in the launcher window. No desktop diagnostics are uploaded.
 
 **[Download ZeroDay Desktop v4.4.0-rc.5](https://github.com/Vitaintelligence/zeroday-download/releases/download/v4.4.0-rc.5/ZeroDay-Client.zip)** · [Release notes](https://github.com/Vitaintelligence/zeroday-download/releases/tag/v4.4.0-rc.5)
@@ -25,7 +23,7 @@ cd zeroday-download
 .\ZeroDay-Client\client_package\START.bat
 ```
 
-If PowerShell blocks the downloader script, use the ZIP link instead of bypassing script policy.
+If PowerShell blocks the downloader script, use the ZIP link instead of bypassing script policy. If the launcher window closes, open the extracted `client_package` folder in File Explorer, type `cmd` in its address bar, then run `START.bat`. The latest local startup report is in `%LOCALAPPDATA%\ZeroDay\Diagnostics\last-start.txt`.
 
 ### macOS command-line download and verification
 
