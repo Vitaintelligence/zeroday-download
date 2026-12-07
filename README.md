@@ -2,9 +2,11 @@
 
 ## Download for Windows or Mac
 
+The visible **Live Lab** preview is included. Open it from the dashboard with **8** or the Live Lab button; a physical Windows rendering check is pending.
+
 This preview connects directly, without OmniRoute. Windows startup failures stay visible in the launcher window. No desktop diagnostics are uploaded.
 
-**[Download ZeroDay Desktop v4.4.0-rc.9](https://github.com/Vitaintelligence/zeroday-download/releases/download/v4.4.0-rc.9/ZeroDay-Client.zip)** · [Release notes](https://github.com/Vitaintelligence/zeroday-download/releases/tag/v4.4.0-rc.9)
+**[Download ZeroDay Desktop v4.4.0-rc.11](https://github.com/Vitaintelligence/zeroday-download/releases/download/v4.4.0-rc.11/ZeroDay-Client.zip)** · [Release notes](https://github.com/Vitaintelligence/zeroday-download/releases/tag/v4.4.0-rc.11)
 
 Phantom Vault can save the latest ZeroDay practice answer locally. On Overview, select **Show latest answer → Save to Vault**. Quiz options retain their full text when available. This is the current public desktop preview. The same ZIP contains both launchers.
 
@@ -29,8 +31,8 @@ If PowerShell blocks the downloader script, use the ZIP link instead of bypassin
 
 ```bash
 zd_dir=$(mktemp -d) && cd "$zd_dir" &&
-  curl -fL 'https://github.com/Vitaintelligence/zeroday-download/releases/download/v4.4.0-rc.9/ZeroDay-Client.zip' -o ZeroDay-Client.zip &&
-  printf '%s\n' 'bb9dc324e3f89fa90ed9867ebffb6e0c682ef9db67b614aa11efc09e85edea1d  ZeroDay-Client.zip' | shasum -a 256 -c - &&
+  curl -fL 'https://github.com/Vitaintelligence/zeroday-download/releases/download/v4.4.0-rc.11/ZeroDay-Client.zip' -o ZeroDay-Client.zip &&
+  printf '%s\n' 'undefined  ZeroDay-Client.zip' | shasum -a 256 -c - &&
   unzip -q ZeroDay-Client.zip && bash client_package/START.sh
 ```
 
