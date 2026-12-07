@@ -1,0 +1,39 @@
+name: Publish verified desktop ZIP
+on:
+  push:
+    branches:
+      - 'publish-desktop-*'
+    paths:
+      - 'desktop-release.json'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: desktop-release
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      GH_REPO: ${{ github.repository }}
+      COMMIT_SHA: ${{ github.sha }}
+    steps:
+      - name: Check release and publish
+        shell: bash
+        run: |
+          set -euo pipefail
+          gh api "repos/$GH_REPO/contents/desktop-release.json?ref=$COMMIT_SHA" --jq '.content' | base64 -d > release.json
+          tag=$(jq -er '.tag | select(test("^v[0-9]+\\.[0-9]+\\.[0-9]+-rc\\.[0-9]+$"))' release.json)
+          hash=$(jq -er '.sha256 | select(test("^[a-f0-9]{64}$"))' release.json)
+          curl --retry 2 --max-time 45 -fsSL 'https://zeroday-download.awakecashew128.chatgpt.site/ZeroDay-Client.zip' -o ZeroDay-Client.zip
+          printf '%s  ZeroDay-Client.zip\n' "$hash" | sha256sum -c -
+          unzip -tq ZeroDay-Client.zip
+          if gh release view "$tag" >/dev/null 2>&1; then
+            gh release download "$tag" --pattern ZeroDay-Client.zip --dir previous
+            printf '%s  previous/ZeroDay-Client.zip\n' "$hash" | sha256sum -c -
+          else
+            gh release create "$tag" ZeroDay-Client.zip --target "$COMMIT_SHA" --title "ZeroDay Desktop $tag" --prerelease --latest=false \
+              --notes "Public Windows and macOS preview. See Payment options for cash or UPI approval on a registered device. This desktop build is not promoted to stable. SHA-256: $hash"
+          fi
