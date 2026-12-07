@@ -4,9 +4,9 @@
 
 This preview connects directly, without OmniRoute. Windows startup failures stay visible in the launcher window. No desktop diagnostics are uploaded.
 
-**[Download ZeroDay Desktop v4.4.0-rc.6](https://github.com/Vitaintelligence/zeroday-download/releases/download/v4.4.0-rc.6/ZeroDay-Client.zip)** · [Release notes](https://github.com/Vitaintelligence/zeroday-download/releases/tag/v4.4.0-rc.6)
+**[Download ZeroDay Desktop v4.4.0-rc.7](https://github.com/Vitaintelligence/zeroday-download/releases/download/v4.4.0-rc.7/ZeroDay-Client.zip)** · [Release notes](https://github.com/Vitaintelligence/zeroday-download/releases/tag/v4.4.0-rc.7)
 
-This is the current public desktop preview. The same ZIP contains both launchers.
+Phantom Vault can save the latest ZeroDay practice answer locally. Open Phantom Vault and select **Save latest ZeroDay answer**. This is the current public desktop preview. The same ZIP contains both launchers.
 
 No GitHub account is needed. Extract into a new folder and quit the previous ZeroDay session before starting. Existing files, accounts, device bindings, and paid access are not changed by installation.
 
@@ -29,8 +29,8 @@ If PowerShell blocks the downloader script, use the ZIP link instead of bypassin
 
 ```bash
 zd_dir=$(mktemp -d) && cd "$zd_dir" &&
-  curl -fL 'https://github.com/Vitaintelligence/zeroday-download/releases/download/v4.4.0-rc.6/ZeroDay-Client.zip' -o ZeroDay-Client.zip &&
-  printf '%s\n' '26404f2ec6aa4b20702173019a995eb3d8a07b5f85b53aabe65d8e983a496cc2  ZeroDay-Client.zip' | shasum -a 256 -c - &&
+  curl -fL 'https://github.com/Vitaintelligence/zeroday-download/releases/download/v4.4.0-rc.7/ZeroDay-Client.zip' -o ZeroDay-Client.zip &&
+  printf '%s\n' '0b31d12af568bbbf0dbe69439e762aaeb266b2078e30f46012f7aed454edf3ab  ZeroDay-Client.zip' | shasum -a 256 -c - &&
   unzip -q ZeroDay-Client.zip && bash client_package/START.sh
 ```
 
