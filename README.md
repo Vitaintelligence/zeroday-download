@@ -1,8 +1,10 @@
 # ZeroDay downloads
 
-## Desktop 4.4.0-rc.3
+## Download for Windows or Mac
 
-[Download the ZIP](https://raw.githubusercontent.com/Vitaintelligence/zeroday-download/eeaf18d73554e25dd05e970a237b14880d862ae3/ZeroDay-Client.zip) · [GitHub release](https://github.com/Vitaintelligence/zeroday-download/releases/tag/v4.4.0-rc.3)
+**[Download ZeroDay Desktop v4.4.0-rc.3](https://github.com/Vitaintelligence/zeroday-download/releases/download/v4.4.0-rc.3/ZeroDay-Client.zip)** · [Release notes](https://github.com/Vitaintelligence/zeroday-download/releases/tag/v4.4.0-rc.3)
+
+This is the current public desktop preview. The same ZIP contains both launchers.
 
 No GitHub account is needed. Extract into a new folder and quit the previous ZeroDay session before starting. Existing files, accounts, device bindings, and paid access are not changed by installation.
 
