@@ -1,8 +1,8 @@
-# Downloads and verifies the immutable v4.4.0-rc.11 archive. It never runs the client.
+# Downloads and verifies the immutable v4.4.0-rc.12 archive. It never runs the client.
 param([string]$Destination = 'ZeroDay-Client')
 $ErrorActionPreference = 'Stop'
-$expected = 'undefined'
-$uri = 'https://github.com/Vitaintelligence/zeroday-download/releases/download/v4.4.0-rc.11/ZeroDay-Client.zip'
+$expected = '7218d5ac2a48ba26885547b817828ed555b025831b1b91546a4227efe6b94919'
+$uri = 'https://github.com/Vitaintelligence/zeroday-download/releases/download/v4.4.0-rc.12/ZeroDay-Client.zip'
 $target = $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($Destination)
 if (Test-Path -LiteralPath $target) {
     throw "Destination already exists: $target. Choose a new folder with -Destination."
@@ -16,7 +16,7 @@ try {
     New-Item -Path $target -ItemType Directory -ErrorAction Stop | Out-Null
     Expand-Archive -LiteralPath $zip -DestinationPath $target
     Write-Host "Verified files extracted to: $target"
-    Write-Host "This is v4.4.0-rc.11. Run client_package\START.bat after installing the prerequisites."
+    Write-Host "This is v4.4.0-rc.12. Run client_package\START.bat after installing the prerequisites."
 } finally {
     Remove-Item -LiteralPath $zip -Force -ErrorAction SilentlyContinue
 }
