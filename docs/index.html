@@ -30,11 +30,15 @@
     <div class="os-grid">
       <article>
         <h3><svg width="21" height="21" aria-hidden="true"><use href="#win"/></svg> Windows</h3>
-        <ol><li>Install <a href="https://www.python.org/downloads/windows/">Python</a> (3.10 or newer) and <a href="https://github.com/AutoHotkey/AutoHotkey/releases/tag/v1.1.37.02">AutoHotkey <strong>v1.1</strong></a>.</li><li>In the extracted folder, open <code>client_package/START.bat</code>.</li></ol>
+        <ol>
+          <li>Install <a href="https://www.python.org/downloads/windows/">Python for Windows</a> (3.10 or newer). If the installer offers <strong>Add Python to PATH</strong>, select it.</li>
+          <li><a href="https://github.com/AutoHotkey/AutoHotkey/releases/download/v1.1.37.02/AutoHotkey_1.1.37.02_setup.exe"><strong>Download AutoHotkey v1.1.37.02 setup (.exe)</strong></a>. The rc.11 Windows engine needs v1.1; v2 alone won’t work. You can keep v2 for other apps. <a href="https://github.com/AutoHotkey/AutoHotkey/releases/tag/v1.1.37.02">Official release page</a>.</li>
+          <li>Extract the ZeroDay ZIP and double-click <code>client_package/START.bat</code>. If setup fails, the window stays open with the error.</li>
+        </ol>
       </article>
       <article>
         <h3><svg width="21" height="21" aria-hidden="true"><use href="#mac"/></svg> macOS</h3>
-        <ol><li>Install <a href="https://www.python.org/downloads/macos/">Python</a> (3.10 or newer) with Tk.</li><li>In Terminal, from the extracted folder, run <code>bash client_package/START.sh</code>.</li></ol>
+        <ol><li>Install <a href="https://www.python.org/downloads/macos/">Python for macOS</a> (3.10 or newer) with Tk. AutoHotkey is not needed on macOS.</li><li>In Terminal, from the extracted folder, run <code>bash client_package/START.sh</code>.</li></ol>
       </article>
     </div>
     <p class="note">Sign in or register in the app. Use <strong>See payment options</strong> to request cash or UPI approval. Select <strong>Start ZeroDay</strong> when your access is active.</p>
